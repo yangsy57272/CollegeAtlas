@@ -1,0 +1,25 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+coverage
+test-results
+playwright-report
+.dev-mailbox
+eval-results
+.truedraft/
+dist/
+
+tmp/
+
+__pycache__/
+
+# Personal writing and reference bundles stay outside source control.
+*.private-library.json
+private-imports/
+
+.codex/
