@@ -32,7 +32,7 @@ await writeFile(
 );
 await writeFile(
   `${out}/icon.svg`,
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#182c2b"/><text x="15" y="48" fill="#fffef9" font-size="48" font-family="Georgia">T</text><circle cx="47" cy="47" r="4" fill="#acd9b8"/></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#182c2b"/><text x="15" y="48" fill="#fffef9" font-size="48" font-family="Georgia">C</text><circle cx="47" cy="47" r="4" fill="#acd9b8"/></svg>',
 );
 await writeFile(`${out}/.nojekyll`, "");
 await writeFile(

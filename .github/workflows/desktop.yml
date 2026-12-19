@@ -78,8 +78,7 @@ jobs:
           $install = Join-Path $env:RUNNER_TEMP 'TrueDraft Upgrade'
           $previous = Join-Path $env:RUNNER_TEMP 'TrueDraft-Windows-x64.exe'
           $env:TRUEDRAFT_DESKTOP_DATA_DIR = Join-Path $env:RUNNER_TEMP 'TrueDraft Upgrade Data'
-          gh release download desktop-v0.2.1 --repo yangsy57272/TrueDraft --pattern TrueDraft-Windows-x64.exe --dir "$env:RUNNER_TEMP"
-          if ($LASTEXITCODE -ne 0) { throw "v0.2.1 download failed" }
+          Invoke-WebRequest -Uri "https://github.com/yangsy57272/TrueDraft/releases/download/desktop-v0.2.1/TrueDraft-Windows-x64.exe" -OutFile $previous
           $old = Start-Process -FilePath $previous -ArgumentList "/S /D=$install" -Wait -PassThru
           if ($old.ExitCode -ne 0) { throw "v0.2.1 installer failed" }
           $seed = Start-Process -FilePath "$install/TrueDraft.exe" -ArgumentList '--verify' -Wait -PassThru
@@ -96,7 +95,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download desktop-v0.2.1 --repo yangsy57272/TrueDraft --pattern TrueDraft-macOS-arm64.zip --dir "$RUNNER_TEMP"
+          curl --fail --location "https://github.com/yangsy57272/TrueDraft/releases/download/desktop-v0.2.1/TrueDraft-macOS-arm64.zip" --output "$RUNNER_TEMP/TrueDraft-macOS-arm64.zip"
           ditto -x -k "$RUNNER_TEMP/TrueDraft-macOS-arm64.zip" "$RUNNER_TEMP/previous"
           export TRUEDRAFT_DESKTOP_DATA_DIR="$RUNNER_TEMP/TrueDraft Upgrade Data"
           "$RUNNER_TEMP/previous/TrueDraft.app/Contents/MacOS/TrueDraft" --verify
