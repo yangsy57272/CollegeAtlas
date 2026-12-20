@@ -111,6 +111,8 @@ export function renderOverview(language) {
   <meta property="og:description" content="${copy.description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${site}social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="CollegeAtlas · college research and application planner">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${copy.title}">
