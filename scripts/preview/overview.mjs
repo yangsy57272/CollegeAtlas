@@ -1,66 +1,66 @@
 const site = "https://yangsy57272.github.io/CollegeAtlas/";
 const repo = "https://github.com/yangsy57272/CollegeAtlas";
-const release = `${repo}/releases/tag/v0.3.0`;
+const release = `${repo}/releases/latest`;
 
-const example = `${repo}/blob/main/docs/EXAMPLE_FEEDBACK.md`;
+const writingStudio = "https://yangsy57272.github.io/TrueDraft/";
 
 const translations = {
   en: {
-    title: "CollegeAtlas — College research and application planning",
-    description: "Explore CollegeAtlas, a bilingual college research and application planner. See the full desktop app in a visual walkthrough and download the desktop app.",
+    title: "CollegeAtlas — Free college application planner and admissions tracker",
+    description: "Free open-source college application planner. Search universities, explore majors, manage admissions deadlines, budgets and tasks in English or Chinese.",
     skip: "Skip to content",
     language: "简体中文",
     release: "Latest desktop release",
-    headline: "From “who am I?” to submitted applications",
-    intro: "Follow a fictional student through the seven-step application journey in CollegeAtlas, formerly the comprehensive TrueDraft app.",
+    headline: "Your college applications, organized.",
+    intro: "Research universities, explore majors, build your college shortlist and turn application deadlines into a realistic daily plan. Free and open-source for macOS, Windows and Linux.",
     download: "Download for desktop",
     platforms: "macOS, Windows, and Linux · AI feedback is optional",
-    walkthroughAlt: "Three screens from the earlier desktop app: Reach, Target and Safety college suggestions with the admit rate and score range behind each; today’s focus with up to three timed tasks; and essay feedback that quotes the student’s draft, with notes in Chinese.",
-    fullSize: "See all seven steps in the full walkthrough",
-    walkthroughNote: "Fictional student and essay. The feedback shown is a prepared illustrative example, not a live AI response.",
-    workflow: "From your shortlist to your next revision",
+    walkthroughAlt: "CollegeAtlas application action centre showing three schools, deadline tracking, workload and three timed tasks for a fictional student.",
+    fullSize: "View the application action centre screenshot",
+    walkthroughNote: "Actual CollegeAtlas interface with a fictional planning profile, dates and budget.",
+    workflow: "Explore schools, deadlines and daily tasks",
     features: [
       ["Build your college list", "Explore schools and programs across six application systems. See the evidence behind suggested Reach, Target, and Safety groupings, then choose your own labels."],
       ["Decide what to work on today", "Track deadlines, application costs, and essay requirements. The action centre suggests up to three ready tasks that fit the time you’ve set aside."],
-      ["Revise with specific feedback", "Save and compare draft versions. AI feedback can point to an exact passage and suggest revision priorities, so you can decide what to change."],
+      ["Budget and track applications", "Track application rounds, fees, financial planning, recommenders and calendar sessions. Save a local checklist and export your schedule."],
     ],
-    exampleStatus: "Development preview",
-    exampleTitle: "What feedback on an everyday draft looks like",
-    exampleIntro: "In the newest fictional example, a student helps a classmate decide how to reply in English. Their essay describes collecting expressions and debating how punctuation changes tone.",
-    exampleFeedback: "The feedback asks the student to stay with one real exchange: what they thought at first, what their classmate heard differently, and what the student was still unsure about.",
-    exampleLink: "Read the full illustrative draft and feedback",
-    localTitle: "Your drafts stay on your device",
-    localText: "The desktop app stores your drafts locally. If you enable a cloud AI provider, it receives the text you submit for feedback.",
+    exampleStatus: "Companion writing studio",
+    exampleTitle: "Writing your personal statement or supplements?",
+    exampleIntro: "TrueDraft is a separate free bilingual writing studio for college essays, model essays and guided practice.",
+    exampleFeedback: "Use CollegeAtlas to organize college applications and TrueDraft for dedicated writing and revision.",
+    exampleLink: "Explore TrueDraft",
+    localTitle: "Your application data stays on your device",
+    localText: "The desktop app stores your profile, shortlist, budget and planning data locally. AI assistance is optional; an enabled external provider receives the material you submit for analysis.",
     guide: "Installation and backup guide",
     notes: "Release notes",
     source: "Source on GitHub",
   },
   "zh-CN": {
-    title: "CollegeAtlas — 大学研究与申请规划",
-    description: "通过截图了解中英双语大学申请工具 CollegeAtlas 的完整流程，并下载桌面版。",
+    title: "CollegeAtlas — 免费大学申请规划、选校与截止日期管理",
+    description: "免费开源中英双语大学申请规划系统。查询全球大学、探索专业、管理选校清单、申请截止日期、预算、推荐信与每日任务。",
     skip: "跳转到主要内容",
     language: "English",
     release: "最新桌面版",
-    headline: "从「我是谁」到提交大学申请",
-    intro: "跟随一位虚构学生，看看如何用CollegeAtlas（原完整版 TrueDraft） 完成大学申请的七个步骤。",
+    headline: "让大学申请井井有条。",
+    intro: "查询大学、探索专业、建立选校清单，将申请截止日期转化为可执行的每日计划。免费开源，支持 macOS、Windows 和 Linux。",
     download: "下载桌面版",
     platforms: "支持 macOS、Windows 和 Linux · 可选用 AI 反馈",
-    walkthroughAlt: "早期桌面版的三张截图：附录取率和成绩区间依据的冲刺、匹配、保底院校建议；最多三项限时任务的今日安排；以及引用学生原文、附中文说明的文书反馈。",
-    fullSize: "查看完整七步导览",
-    walkthroughNote: "学生和文书均为虚构。图中反馈为预先写好的示例，并非实时 AI 回复。",
-    workflow: "从选校到修改文书",
+    walkthroughAlt: "CollegeAtlas 申请行动中心，显示虚构学生的三所学校、截止日期、工作量及三项限时任务。",
+    fullSize: "放大查看申请行动中心",
+    walkthroughNote: "CollegeAtlas 实际界面截图，申请档案、日期及预算均为虚构演示。 ",
+    workflow: "从选校、截止日期到每日任务",
     features: [
       ["建立选校名单", "查询六个申请体系的院校和专业，查看冲刺、匹配和保底分组的依据，并为自己的名单调整分组。"],
       ["安排今天的任务", "记录截止日期、申请费用和文书要求。行动中心会根据你预留的时间，推荐最多三项可以立即开始的任务。"],
-      ["根据具体反馈修改文书", "保存并比较不同版本的草稿。AI 反馈可以定位到原文段落并给出修改建议，由你决定改什么。"],
+      ["预算与申请追踪", "管理申请轮次、费用、财务规划及推荐信，下载清单并导出个人日历。"],
     ],
-    exampleStatus: "开发预览",
-    exampleTitle: "一篇写日常经历的草稿，会收到怎样的反馈？",
-    exampleIntro: "最新的虚构示例里，一位学生帮同学斟酌如何用英语回复消息。草稿写到他们收集日常表达、讨论标点如何改变语气。",
-    exampleFeedback: "反馈建议选一个真实的交流片段写清楚：自己最初是怎么理解的，同学听出了什么不同的语气，还有哪些地方没有想明白。",
-    exampleLink: "阅读完整示例草稿与反馈（英文）",
-    localTitle: "草稿保存在你的设备上",
-    localText: "桌面版把草稿保存在本机。如果启用云端 AI 服务，服务商会收到你主动提交以获取反馈的文字。",
+    exampleStatus: "独立文书工具",
+    exampleTitle: "正在准备主文书或补充文书？",
+    exampleIntro: "TrueDraft 是独立的免费双语文书工作台，提供示例文书与针对性写作练习。",
+    exampleFeedback: "使用 CollegeAtlas 管理整个申请过程，通过 TrueDraft 完成专门的文书写作与修改。",
+    exampleLink: "访问 TrueDraft",
+    localTitle: "申请资料保存在你的设备上",
+    localText: "桌面版将个人档案、选校清单、预算及规划资料保存在本机。AI 为可选功能；启用外部服务后，服务商会收到你主动提交分析的内容。",
     guide: "安装与备份指南",
     notes: "版本更新说明",
     source: "GitHub 源代码",
@@ -80,6 +80,22 @@ export function renderOverview(language) {
   const alternate = overviewPages.find((page) => page.language !== language);
   const page = overviewPages.find((page) => page.language === language);
   const canonical = language === "en" ? site : site + page.filename;
+  const chinese = language === "zh-CN";
+  const heroFile = `discovery/action-centre${chinese ? ".zh-CN" : ""}.jpg`;
+  const cards = chinese ? [
+    ["discovery/college-search.zh-CN.jpg", "大学检索与筛选", "按申请体系及学校信息缩小范围，核对来源。"],
+    ["discovery/college-fit.jpg", "专业与院校匹配", "探索专业关联与录取条件。截图为英文界面。"],
+    ["discovery/deadlines.jpg", "截止日期追踪", "保存日期、轮次和进度。截图为英文界面。"],
+    ["discovery/budget.jpg", "申请预算", "记录费用与财务规划。截图为英文界面。"],
+    ["discovery/calendar.jpg", "个人日程表", "依据任务和可用时间生成计划。截图为英文界面。"],
+  ] : [
+    ["discovery/college-search.jpg", "College search and filters", "Narrow the directory by the application system and university data."],
+    ["discovery/college-fit.jpg", "Majors and college matching", "Explore subject relevance and admissions evidence."],
+    ["discovery/deadlines.jpg", "Application deadline tracker", "Record deadlines, rounds, and progress."],
+    ["discovery/budget.jpg", "Application budget", "Track known costs and family planning assumptions."],
+    ["discovery/calendar.jpg", "Personal daily plan and calendar", "Allocate work sessions around deadlines and available time."],
+  ];
+  const structured = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "CollegeAtlas", description: copy.description, url: canonical, applicationCategory: "EducationalApplication", operatingSystem: "Windows, macOS, Linux", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, downloadUrl: release, inLanguage: language, image: site + heroFile, license: repo + "/blob/main/LICENSE" });
 
   return `<!doctype html>
 <html lang="${language}">
@@ -95,10 +111,17 @@ export function renderOverview(language) {
   <meta property="og:description" content="${copy.description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${site}social-preview.png">
+  <meta property="og:image:alt" content="CollegeAtlas · college research and application planner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${copy.title}">
+  <meta name="twitter:description" content="${copy.description}">
+  <meta name="twitter:image" content="${site}social-preview.png">
+  <script type="application/ld+json">${structured}</script>
   <title>${copy.title}</title>
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="zh-CN" href="${site}overview.zh-CN.html">
+  <link rel="alternate" hreflang="x-default" href="${site}">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./overview.css">
 </head>
@@ -113,16 +136,16 @@ export function renderOverview(language) {
       <a class="eyebrow" href="${release}">${copy.release}</a>
       <h1 id="title">${copy.headline}</h1>
       <p class="intro">${copy.intro}</p>
-      <a class="walkthrough" href="./${walkthroughFile("full", language)}">
-        <img src="./${walkthroughFile("overview", language)}" width="2400" height="1068" alt="${copy.walkthroughAlt}">
-        <span>${copy.fullSize}</span>
-      </a>
-      <p class="walkthrough-note">${copy.walkthroughNote}</p>
       <div class="actions">
         <a class="button primary" href="${release}">${language==="en"?"Download CollegeAtlas":"下载 CollegeAtlas"}</a>
         <a class="button" href="./demo.html">${language==="en"?"Try the interactive demo":"在线互动演示"}</a>
       </div>
       <p class="platforms">${copy.platforms}</p>
+      <a class="walkthrough" href="./${heroFile}">
+        <img src="./${heroFile}" width="1440" height="1000" alt="${copy.walkthroughAlt}">
+        <span>${copy.fullSize}</span>
+      </a>
+      <p class="walkthrough-note">${copy.walkthroughNote}</p>
     </section>
     <section class="shell workflow" aria-labelledby="workflow">
       <h2 id="workflow">${copy.workflow}</h2>
@@ -133,6 +156,13 @@ export function renderOverview(language) {
         </article>`).join("\n        ")}
       </div>
     </section>
+    <section class="shell gallery" aria-labelledby="screens">
+      <h2 id="screens">${chinese ? "实际产品界面" : "See CollegeAtlas in action"}</h2>
+      <p>${copy.walkthroughNote}</p>
+      <div class="gallery-grid">
+        ${cards.map(([file, title, detail]) => `<figure><a href="./${file}"><img src="./${file}" width="1440" height="1000" loading="lazy" alt="${title}"></a><figcaption><h3>${title}</h3><p>${detail}</p></figcaption></figure>`).join("\n")}
+      </div>
+    </section>
     <section class="shell example" aria-labelledby="example">
       <div>
         <p class="eyebrow">${copy.exampleStatus}</p>
@@ -141,7 +171,7 @@ export function renderOverview(language) {
       <div>
         <p>${copy.exampleIntro}</p>
         <p>${copy.exampleFeedback}</p>
-        <a href="${example}" hreflang="en">${copy.exampleLink}</a>
+        <a href="${writingStudio}">${copy.exampleLink}</a>
       </div>
     </section>
     <section class="shell local" aria-labelledby="local">

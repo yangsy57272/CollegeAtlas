@@ -94,7 +94,7 @@ export function DemoExperience({
         <header className="td-header">
           <a className="td-brand" href={REPO} aria-label="CollegeAtlas on GitHub">
             <span aria-hidden="true">
-              T<span className="td-brand-dot">.</span>
+              C<span className="td-brand-dot">.</span>
             </span>
             CollegeAtlas
           </a>
