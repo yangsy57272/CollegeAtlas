@@ -37,7 +37,9 @@ CollegeAtlas 将美国、英国、香港、加拿大、澳大利亚与新加坡�
 
 ## 下载与安装
 
-CollegeAtlas 支持 macOS、Windows 和 Linux。 macOS 用户打开 DMG 安装映像后，将应用拖入 Applications（应用程序）即可完成安装。桌面版自带运行环境和院校目录，日常规划无需连接 AI 服务。
+CollegeAtlas 支持 macOS、Windows 和 Linux。macOS 用户打开 DMG 安装映像后，将应用拖入 Applications（应用程序）即可完成安装。桌面版自带运行环境和院校目录，日常规划无需连接 AI 服务。
+
+![CollegeAtlas macOS 拖拽式安装界面](public/showcase/macos-installer.jpg)
 
 | 系统 | 下载 |
 | --- | --- |
