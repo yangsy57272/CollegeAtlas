@@ -1,10 +1,16 @@
-# CollegeAtlas v0.3.3 — Application planning / 综合申请规划
+# CollegeAtlas v0.3.4 — Application planning / 综合申请规划
 
 CollegeAtlas is the renamed comprehensive application planner previously known as TrueDraft. It provides major exploration, university research and recommendations, college lists, deadlines, application action centre, budgeting and the existing integrated writing workspace. TrueDraft is now the separate focused writing studio.
 
 CollegeAtlas 为原综合申请规划系统的新名称，提供专业探索、院校研究、选校建议、申请清单、截止日期、行动中心、预算和已有文书工作区。独立文书系统继续使用 TrueDraft 名称。
 
 ## What's new / 本次更新
+
+- Compact two-column journey overview, clearer recorded-deadline counts, and a prominent link to missing application dates in the action centre.
+- Consistent planner identity, simplified stage navigation, and paginated private materials.
+- 紧凑的双栏进度概览、已记录截止日期计数、醒目的待核实日期入口，以及更清晰的规划导航和资料库分页。
+
+### Previous interface improvements / 上一版本界面完善
 
 - macOS application version metadata now follows the release version and is tested in ZIP and DMG packages.
 - macOS 应用版本信息随发布版本自动更新，并在 ZIP 与 DMG 安装包中校验。
@@ -26,6 +32,6 @@ Install CollegeAtlas to a new app location. It opens your original comprehensive
 
 The macOS package includes a branded drag-to-Applications disk image for Apple Silicon and Intel Macs. 打开 DMG 安装映像，将 CollegeAtlas 拖入 Applications（应用程序）后启动。仍提供 ZIP 下载。
 
-[Windows x64](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.3/CollegeAtlas-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.3/CollegeAtlas-macOS-arm64.dmg) · [Intel Mac](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.3/CollegeAtlas-macOS-x64.dmg) · [Linux x64](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.3/CollegeAtlas-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.3/CollegeAtlas-Linux-arm64.tar.gz)
+[Windows x64](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.4/CollegeAtlas-Windows-x64.exe) · [Apple Silicon](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.4/CollegeAtlas-macOS-arm64.dmg) · [Intel Mac](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.4/CollegeAtlas-macOS-x64.dmg) · [Linux x64](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.4/CollegeAtlas-Linux-x64.tar.gz) · [Linux ARM64](https://github.com/yangsy57272/CollegeAtlas/releases/download/v0.3.4/CollegeAtlas-Linux-arm64.tar.gz)
 
 On macOS, open the DMG, drag CollegeAtlas.app to Applications, then launch it from Applications. ZIP downloads remain available. The app uses ad-hoc signing, so macOS may ask you to confirm the download in Privacy & Security. On Windows run the installer. On Linux extract and run `./CollegeAtlas` or `./install.sh` for a menu entry. AI coaching is optional and retains your earlier configuration.
