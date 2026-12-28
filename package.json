@@ -1,6 +1,6 @@
 {
   "name": "collegeatlas",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Open-source bilingual college and application planning.",
   "scripts": {
     "dev": "next dev",

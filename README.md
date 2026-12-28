@@ -51,10 +51,12 @@ CollegeAtlas supports macOS, Windows and Linux. Download the [latest release](ht
 | Platform | Download |
 | --- | --- |
 | Windows x64 | [CollegeAtlas-Windows-x64.exe](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Windows-x64.exe) |
-| macOS, Apple Silicon (M-series) | [CollegeAtlas-macOS-arm64.zip](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-arm64.zip) |
-| macOS, Intel | [CollegeAtlas-macOS-x64.zip](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-x64.zip) |
+| macOS, Apple Silicon (M-series) | [CollegeAtlas-macOS-arm64.dmg](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-arm64.dmg) |
+| macOS, Intel | [CollegeAtlas-macOS-x64.dmg](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-x64.dmg) |
 | Linux x64 | [CollegeAtlas-Linux-x64.tar.gz](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-x64.tar.gz) |
 | Linux ARM64 | [CollegeAtlas-Linux-arm64.tar.gz](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-arm64.tar.gz) |
+
+On macOS, open the DMG and drag **CollegeAtlas** to Applications. ZIP archives are also available on the release page.
 
 For an upgrade from the earlier comprehensive TrueDraft application, follow the [installation and profile upgrade guide](docs/COLLEGEATLAS_DESKTOP.md).
 
@@ -75,6 +77,8 @@ npm run cds:import
 npm run supplements:import
 npm run dev
 ```
+
+For macOS desktop builds, use Python 3.10+ and install `python3 -m pip install -r scripts/desktop/dmg-requirements.txt` in your build environment. Set `DMG_PYTHON` to your virtual environment’s Python executable if needed.
 
 Run `npm test`, `npm run typecheck`, `npm run lint` and `npm run quality:check` for verification; `npm run desktop:build` builds a desktop package. See the [contribution guide](CONTRIBUTING.md), [open issues](https://github.com/yangsy57272/CollegeAtlas/issues), and [MIT license](LICENSE). School data corrections and accessibility feedback are welcome.
 

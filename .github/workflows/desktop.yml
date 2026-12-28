@@ -38,6 +38,13 @@ jobs:
           cache: npm
       - name: Install dependencies with bundled native binaries
         run: npm ci --ignore-scripts
+      - uses: actions/setup-python@v6
+        if: runner.os == 'macOS'
+        with:
+          python-version: '3.12'
+      - name: Install macOS disk image builder
+        if: runner.os == 'macOS'
+        run: python3 -m pip install -r scripts/desktop/dmg-requirements.txt
       - name: Install NSIS
         if: runner.os == 'Windows'
         run: choco install nsis -y --no-progress
@@ -65,10 +72,24 @@ jobs:
         run: |
           ditto -x -k "dist/$PACKAGE" "$RUNNER_TEMP"
           codesign --verify --deep --strict "$RUNNER_TEMP/CollegeAtlas.app"
+          DMG="dist/${PACKAGE%.zip}.dmg"
+          hdiutil verify "$DMG"
+          MOUNT="$(mktemp -d "$RUNNER_TEMP/dmg.XXXXXX")"
+          hdiutil attach "$DMG" -readonly -nobrowse -mountpoint "$MOUNT"
+          trap 'hdiutil detach "$MOUNT"' EXIT
+          test "$(readlink "$MOUNT/Applications")" = /Applications
+          test -f "$MOUNT/.DS_Store"
+          test -f "$MOUNT/.background.tiff"
+          codesign --verify --deep --strict "$MOUNT/CollegeAtlas.app"
+          mkdir -p "$RUNNER_TEMP/dmg-installed"
+          ditto "$MOUNT/CollegeAtlas.app" "$RUNNER_TEMP/dmg-installed/CollegeAtlas.app"
+          hdiutil detach "$MOUNT"
+          trap - EXIT
+          codesign --verify --deep --strict "$RUNNER_TEMP/dmg-installed/CollegeAtlas.app"
           export TRUEDRAFT_DESKTOP_DATA_DIR="$RUNNER_TEMP/TrueDraft Data"
-          "$RUNNER_TEMP/CollegeAtlas.app/Contents/MacOS/CollegeAtlas" --verify
+          "$RUNNER_TEMP/dmg-installed/CollegeAtlas.app/Contents/MacOS/CollegeAtlas" --verify
           node scripts/desktop/clear-test-catalog.mjs
-          "$RUNNER_TEMP/CollegeAtlas.app/Contents/MacOS/CollegeAtlas" --verify --expect-existing
+          "$RUNNER_TEMP/dmg-installed/CollegeAtlas.app/Contents/MacOS/CollegeAtlas" --verify --expect-existing
       - name: Upgrade a v0.2.1 Windows profile
         if: runner.os == 'Windows'
         shell: pwsh
@@ -106,6 +127,13 @@ jobs:
           path: dist/${{ matrix.artifact }}
           if-no-files-found: error
 
+      - uses: actions/upload-artifact@v6
+        if: runner.os == 'macOS'
+        with:
+          name: ${{ matrix.artifact }}-dmg
+          path: dist/*.dmg
+          if-no-files-found: error
+
       - name: Extract and test on Linux
         if: runner.os == 'Linux'
         env:
@@ -139,5 +167,5 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cd artifacts
-          sha256sum *.exe *.zip *.tar.gz > SHA256SUMS.txt
+          sha256sum *.exe *.zip *.tar.gz *.dmg > SHA256SUMS.txt
           gh release create "$TAG" --verify-tag --latest=true --title "CollegeAtlas $TAG" --notes-file ../docs/COLLEGEATLAS_DESKTOP.md ./*
