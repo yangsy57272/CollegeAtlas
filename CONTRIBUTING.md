@@ -1,6 +1,6 @@
 # Contributing to CollegeAtlas
 
-Thanks for helping students research colleges and improve their own writing. You can contribute without writing code.
+Thanks for helping students research colleges and organize their applications. You can contribute without writing code.
 
 ## Ways to help
 

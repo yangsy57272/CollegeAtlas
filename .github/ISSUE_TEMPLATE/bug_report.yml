@@ -1,11 +1,11 @@
 name: Bug report
-description: Report a reproducible problem with TrueDraft.
+description: Report a reproducible problem with CollegeAtlas.
 title: "[Bug]: "
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Use fictional examples. Remove API keys, sign-in links, personal essays, and private documents from attachments."
+      value: "Use fictional examples. Remove API keys, sign-in links, personal profiles, essays, and private documents from attachments."
   - type: input
     id: version
     attributes:
