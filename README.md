@@ -58,6 +58,8 @@ CollegeAtlas supports macOS, Windows and Linux. Download the [latest release](ht
 
 On macOS, open the DMG and drag **CollegeAtlas** to Applications. ZIP archives are also available on the release page.
 
+![CollegeAtlas native macOS drag-to-Applications installer](public/showcase/macos-installer.jpg)
+
 For an upgrade from the earlier comprehensive TrueDraft application, follow the [installation and profile upgrade guide](docs/COLLEGEATLAS_DESKTOP.md).
 
 ## Privacy, language and AI

@@ -103,7 +103,7 @@ export function renderOverview(language) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${copy.description}">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#f3f6f9">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
@@ -124,13 +124,13 @@ export function renderOverview(language) {
   <link rel="alternate" hreflang="en" href="${site}">
   <link rel="alternate" hreflang="zh-CN" href="${site}overview.zh-CN.html">
   <link rel="alternate" hreflang="x-default" href="${site}">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icon.png" type="image/png">
   <link rel="stylesheet" href="./overview.css">
 </head>
 <body>
   <a class="skip" href="#main">${copy.skip}</a>
   <header class="shell header">
-    <a class="brand" href="./${page.filename === "index.html" ? "" : page.filename}"><img src="./icon.svg" width="32" height="32" alt="">CollegeAtlas</a>
+    <a class="brand" href="./${page.filename === "index.html" ? "" : page.filename}"><img src="./icon.png" width="32" height="32" alt="">CollegeAtlas</a>
     <a href="./${alternate.filename === "index.html" ? "" : alternate.filename}" lang="${alternate.language}" hreflang="${alternate.language}">${copy.language}</a>
   </header>
   <main id="main" tabindex="-1">
@@ -139,7 +139,7 @@ export function renderOverview(language) {
       <h1 id="title">${copy.headline}</h1>
       <p class="intro">${copy.intro}</p>
       <div class="actions">
-        <a class="button primary" href="${release}">${language==="en"?"Download CollegeAtlas":"下载 CollegeAtlas"}</a>
+        <a class="button primary" href="#download">${language==="en"?"Download CollegeAtlas":"下载 CollegeAtlas"}</a>
         <a class="button" href="./demo.html">${language==="en"?"Try the interactive demo":"在线互动演示"}</a>
       </div>
       <p class="platforms">${copy.platforms}</p>
@@ -157,6 +157,19 @@ export function renderOverview(language) {
           <p>${description}</p>
         </article>`).join("\n        ")}
       </div>
+    </section>
+    <section id="download" class="shell installer" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">${chinese ? "安装 CollegeAtlas" : "Install CollegeAtlas"}</h2>
+        <p>${chinese ? "打开 macOS 安装映像，将 CollegeAtlas 拖入应用程序。请选择适合电脑的安装包。" : "Open the macOS disk image and drag CollegeAtlas into Applications. Choose the package that matches your computer."}</p>
+        <div class="download-links">
+          <a class="button primary" href="${release}/download/CollegeAtlas-macOS-arm64.dmg">${chinese ? "Mac · Apple 芯片" : "Mac · Apple Silicon"}</a>
+          <a class="button" href="${release}/download/CollegeAtlas-macOS-x64.dmg">${chinese ? "Mac · Intel 芯片" : "Mac · Intel"}</a>
+          <a class="button" href="${release}/download/CollegeAtlas-Windows-x64.exe">Windows x64</a>
+          <a class="button" href="${release}">${chinese ? "Linux 及全部下载" : "Linux and all downloads"}</a>
+        </div>
+      </div>
+      <img src="./macos-installer.jpg" width="1600" height="1000" loading="lazy" alt="${chinese ? "CollegeAtlas 实际 macOS 安装窗口" : "Actual CollegeAtlas macOS installer window"}">
     </section>
     <section class="shell gallery" aria-labelledby="screens">
       <h2 id="screens">${chinese ? "实际产品界面" : "See CollegeAtlas in action"}</h2>
