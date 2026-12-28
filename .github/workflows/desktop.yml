@@ -72,6 +72,9 @@ jobs:
         run: |
           ditto -x -k "dist/$PACKAGE" "$RUNNER_TEMP"
           codesign --verify --deep --strict "$RUNNER_TEMP/CollegeAtlas.app"
+          EXPECTED_VERSION="$(node -p "require('./package.json').version")"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$RUNNER_TEMP/CollegeAtlas.app/Contents/Info.plist")" = "$EXPECTED_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$RUNNER_TEMP/CollegeAtlas.app/Contents/Info.plist")" = "$EXPECTED_VERSION"
           DMG="dist/${PACKAGE%.zip}.dmg"
           hdiutil verify "$DMG"
           MOUNT="$(mktemp -d "$RUNNER_TEMP/dmg.XXXXXX")"
@@ -81,6 +84,8 @@ jobs:
           test -f "$MOUNT/.DS_Store"
           test -f "$MOUNT/.background.tiff"
           codesign --verify --deep --strict "$MOUNT/CollegeAtlas.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$MOUNT/CollegeAtlas.app/Contents/Info.plist")" = "$EXPECTED_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$MOUNT/CollegeAtlas.app/Contents/Info.plist")" = "$EXPECTED_VERSION"
           mkdir -p "$RUNNER_TEMP/dmg-installed"
           ditto "$MOUNT/CollegeAtlas.app" "$RUNNER_TEMP/dmg-installed/CollegeAtlas.app"
           hdiutil detach "$MOUNT"

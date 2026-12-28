@@ -12,7 +12,7 @@ const payload = path.join(dist, 'desktop-payload');
 const windows = process.platform === 'win32';
 const productName = 'CollegeAtlas';
 const packageName = productName;
-const version = '0.3.0';
+const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
 const iconName = 'atlas-icon';
 const nodeName = windows ? 'node.exe' : 'node';
 
@@ -103,7 +103,7 @@ function packMac() {
     .replace('com.truedraft.desktop', 'com.truedraft.desktop')
     .replace('<key>CFBundleName</key><string>TrueDraft</string>', `<key>CFBundleName</key><string>${productName}</string>`)
     .replace('<key>CFBundleShortVersionString</key><string>0.2.3</string>', `<key>CFBundleShortVersionString</key><string>${version}</string>`)
-    .replace('<key>LSUIElement</key>', '<key>CFBundleIconFile</key><string>product-icon.icns</string>\n  <key>LSUIElement</key>');
+    .replace('<key>LSUIElement</key>', `<key>CFBundleVersion</key><string>${version}</string>\n  <key>CFBundleIconFile</key><string>product-icon.icns</string>\n  <key>LSUIElement</key>`);
   fs.copyFileSync(path.join(import.meta.dirname, `${iconName}.icns`), path.join(contents, 'Resources', 'product-icon.icns'));
   fs.writeFileSync(path.join(contents, 'Info.plist'), plist);
   run('codesign', ['--force', '--deep', '--sign', '-', bundle]);
