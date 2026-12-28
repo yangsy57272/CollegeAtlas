@@ -37,13 +37,13 @@ CollegeAtlas 将美国、英国、香港、加拿大、澳大利亚与新加坡�
 
 ## 下载与安装
 
-CollegeAtlas 支持 macOS、Windows 和 Linux。桌面版自带运行环境和院校目录，日常规划无需连接 AI 服务。
+CollegeAtlas 支持 macOS、Windows 和 Linux。 macOS 用户打开 DMG 安装映像后，将应用拖入 Applications（应用程序）即可完成安装。桌面版自带运行环境和院校目录，日常规划无需连接 AI 服务。
 
 | 系统 | 下载 |
 | --- | --- |
 | Windows x64 | [安装程序](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Windows-x64.exe) |
-| macOS Apple Silicon（M 系列） | [安装包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-arm64.zip) |
-| macOS Intel | [安装包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-x64.zip) |
+| macOS Apple Silicon（M 系列） | [安装包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-arm64.dmg) |
+| macOS Intel | [安装包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-x64.dmg) |
 | Linux x64 | [压缩包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-x64.tar.gz) |
 | Linux ARM64 | [压缩包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-arm64.tar.gz) |
 
