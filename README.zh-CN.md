@@ -2,7 +2,7 @@
 
 **开源、中英双语的大学申请管理工具，帮助学生完成专业探索、全球选校、申请追踪、预算与每日规划。**
 
-[**下载 CollegeAtlas**](https://github.com/yangsy57272/CollegeAtlas/releases/latest) · [**免费互动演示**](https://yangsy57272.github.io/CollegeAtlas/demo.html) · [English](README.md) · [安装与升级](docs/COLLEGEATLAS_DESKTOP.md)
+[产品网站](https://yangsy57272.github.io/CollegeAtlas/overview.zh-CN.html) · [**下载 CollegeAtlas**](https://github.com/yangsy57272/CollegeAtlas/releases/latest) · [**免费互动演示**](https://yangsy57272.github.io/CollegeAtlas/demo.html) · [English](README.md) · [安装与升级](docs/COLLEGEATLAS_DESKTOP.md)
 
 CollegeAtlas 将美国、英国、香港、加拿大、澳大利亚与新加坡的院校研究、申请轮次、材料清单、推荐信、截止日期及时间安排集中在一个免费的桌面系统中。应用支持中英文，个人资料保存在本机。
 
@@ -48,6 +48,8 @@ CollegeAtlas 支持 macOS、Windows 和 Linux。macOS 用户打开 DMG 安装映
 | macOS Intel | [安装包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-x64.dmg) |
 | Linux x64 | [压缩包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-x64.tar.gz) |
 | Linux ARM64 | [压缩包](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-arm64.tar.gz) |
+
+[校验安装文件（SHA256）](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/SHA256SUMS.txt) · [版本更新说明](https://github.com/yangsy57272/CollegeAtlas/releases/latest)
 
 升级原综合申请系统时可继续使用原账户和数据目录，详见[安装与升级说明](docs/COLLEGEATLAS_DESKTOP.md)。AI 为可选服务，如启用外部服务，服务商会收到主动提交分析的内容。
 

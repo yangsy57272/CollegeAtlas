@@ -6,7 +6,7 @@
 [![CI](https://github.com/yangsy57272/CollegeAtlas/actions/workflows/ci.yml/badge.svg)](https://github.com/yangsy57272/CollegeAtlas/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[**Download CollegeAtlas**](https://github.com/yangsy57272/CollegeAtlas/releases/latest) · [**Try the interactive demo**](https://yangsy57272.github.io/CollegeAtlas/demo.html) · [中文说明](README.zh-CN.md) · [Installation & upgrade](docs/COLLEGEATLAS_DESKTOP.md)
+[**Product website**](https://yangsy57272.github.io/CollegeAtlas/) · [**Download CollegeAtlas**](https://github.com/yangsy57272/CollegeAtlas/releases/latest) · [**Try the interactive demo**](https://yangsy57272.github.io/CollegeAtlas/demo.html) · [中文说明](README.zh-CN.md) · [Installation & upgrade](docs/COLLEGEATLAS_DESKTOP.md)
 
 CollegeAtlas brings college research, major exploration, a school shortlist, application deadlines, recommendation letters, application budgets and daily study plans into one free bilingual desktop app. It supports application planning for the United States, United Kingdom, Hong Kong, Canada, Australia and Singapore, and keeps your planning profile on your own device.
 
@@ -25,8 +25,10 @@ The animated tour shows actual application screens. You can explore a fictional 
 | [![CollegeAtlas school search with admissions and tuition filters](public/showcase/discovery/college-search.jpg)](public/showcase/discovery/college-search.jpg) | [![CollegeAtlas subject matching with Reach, Target and Safety groups](public/showcase/discovery/college-fit.jpg)](public/showcase/discovery/college-fit.jpg) |
 | Application deadline tracker | Application budget and workload |
 | [![CollegeAtlas deadline tracker with school deadlines and progress](public/showcase/discovery/deadlines.jpg)](public/showcase/discovery/deadlines.jpg) | [![CollegeAtlas budget planning and admission assessment](public/showcase/discovery/budget.jpg)](public/showcase/discovery/budget.jpg) |
-| Personal application calendar | Chinese-language application action centre |
-| [![CollegeAtlas application plan and work-session settings](public/showcase/discovery/calendar.jpg)](public/showcase/discovery/calendar.jpg) | [![CollegeAtlas simplified Chinese application action centre](public/showcase/discovery/action-centre.zh-CN.jpg)](public/showcase/discovery/action-centre.zh-CN.jpg) |
+| Application journey overview | Personal application calendar |
+| [![CollegeAtlas progress overview and next-step cards](public/showcase/discovery/journey.jpg)](public/showcase/discovery/journey.jpg) | [![CollegeAtlas application plan and work-session settings](public/showcase/discovery/calendar.jpg)](public/showcase/discovery/calendar.jpg) |
+
+The [Simplified Chinese interface](public/showcase/discovery/action-centre.zh-CN.jpg) is also shown in the [Chinese README](README.zh-CN.md).
 
 ## What you can do
 
@@ -55,6 +57,8 @@ CollegeAtlas supports macOS, Windows and Linux. Download the [latest release](ht
 | macOS, Intel | [CollegeAtlas-macOS-x64.dmg](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-macOS-x64.dmg) |
 | Linux x64 | [CollegeAtlas-Linux-x64.tar.gz](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-x64.tar.gz) |
 | Linux ARM64 | [CollegeAtlas-Linux-arm64.tar.gz](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/CollegeAtlas-Linux-arm64.tar.gz) |
+
+[Verify downloads (SHA256)](https://github.com/yangsy57272/CollegeAtlas/releases/latest/download/SHA256SUMS.txt) · [Release notes](https://github.com/yangsy57272/CollegeAtlas/releases/latest)
 
 On macOS, open the DMG and drag **CollegeAtlas** to Applications. ZIP archives are also available on the release page.
 

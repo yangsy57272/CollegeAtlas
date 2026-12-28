@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+
+const version = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version;
 const site = "https://yangsy57272.github.io/CollegeAtlas/";
 const repo = "https://github.com/yangsy57272/CollegeAtlas";
 const release = `${repo}/releases/latest`;
@@ -10,7 +13,7 @@ const translations = {
     description: "Free open-source college application planner. Search universities, explore majors, manage admissions deadlines, budgets and tasks in English or Chinese.",
     skip: "Skip to content",
     language: "简体中文",
-    release: "Latest desktop release",
+    release: `Desktop v${version}`,
     headline: "Your college applications, organized.",
     intro: "Research universities, explore majors, build your college shortlist and turn application deadlines into a realistic daily plan. Free and open-source for macOS, Windows and Linux.",
     download: "Download for desktop",
@@ -21,7 +24,7 @@ const translations = {
     workflow: "Explore schools, deadlines and daily tasks",
     features: [
       ["Build your college list", "Explore schools and programs across six application systems. See the evidence behind suggested Reach, Target, and Safety groupings, then choose your own labels."],
-      ["Decide what to work on today", "Track deadlines, application costs, and essay requirements. The action centre suggests up to three ready tasks that fit the time you’ve set aside."],
+      ["Decide what to work on today", "Track deadlines, application costs, and essay requirements. Missing application dates appear up front, and the action centre suggests up to three ready tasks that fit the time you’ve set aside."],
       ["Budget and track applications", "Track application rounds, fees, financial planning, recommenders and calendar sessions. Save a local checklist and export your schedule."],
     ],
     exampleStatus: "Companion writing studio",
@@ -40,7 +43,7 @@ const translations = {
     description: "免费开源中英双语大学申请规划系统。查询全球大学、探索专业、管理选校清单、申请截止日期、预算、推荐信与每日任务。",
     skip: "跳转到主要内容",
     language: "English",
-    release: "最新桌面版",
+    release: `桌面版 v${version}`,
     headline: "让大学申请井井有条。",
     intro: "查询大学、探索专业、建立选校清单，将申请截止日期转化为可执行的每日计划。免费开源，支持 macOS、Windows 和 Linux。",
     download: "下载桌面版",
@@ -51,7 +54,7 @@ const translations = {
     workflow: "从选校、截止日期到每日任务",
     features: [
       ["建立选校名单", "查询六个申请体系的院校和专业，查看冲刺、匹配和保底分组的依据，并为自己的名单调整分组。"],
-      ["安排今天的任务", "记录截止日期、申请费用和文书要求。行动中心会根据你预留的时间，推荐最多三项可以立即开始的任务。"],
+      ["安排今天的任务", "记录截止日期、申请费用和文书要求。行动中心会优先提示缺失的申请截止日期，并根据预留时间推荐最多三项可立即开始的任务。"],
       ["预算与申请追踪", "管理申请轮次、费用、财务规划及推荐信，下载清单并导出个人日历。"],
     ],
     exampleStatus: "独立文书工具",
@@ -83,19 +86,21 @@ export function renderOverview(language) {
   const chinese = language === "zh-CN";
   const heroFile = `discovery/action-centre${chinese ? ".zh-CN" : ""}.jpg`;
   const cards = chinese ? [
+    ["discovery/journey.jpg", "申请旅程与下一步", "双栏进度概览和下一步任务。截图为英文界面。"],
     ["discovery/college-search.zh-CN.jpg", "大学检索与筛选", "按申请体系及学校信息缩小范围，核对来源。"],
     ["discovery/college-fit.jpg", "专业与院校匹配", "探索专业关联与录取条件。截图为英文界面。"],
     ["discovery/deadlines.jpg", "截止日期追踪", "保存日期、轮次和进度。截图为英文界面。"],
     ["discovery/budget.jpg", "申请预算", "记录费用与财务规划。截图为英文界面。"],
     ["discovery/calendar.jpg", "个人日程表", "依据任务和可用时间生成计划。截图为英文界面。"],
   ] : [
+    ["discovery/journey.jpg", "Application journey and next step", "See your progress and next action together in the compact overview."],
     ["discovery/college-search.jpg", "College search and filters", "Narrow the directory by the application system and university data."],
     ["discovery/college-fit.jpg", "Majors and college matching", "Explore subject relevance and admissions evidence."],
     ["discovery/deadlines.jpg", "Application deadline tracker", "Record deadlines, rounds, and progress."],
     ["discovery/budget.jpg", "Application budget", "Track known costs and family planning assumptions."],
     ["discovery/calendar.jpg", "Personal daily plan and calendar", "Allocate work sessions around deadlines and available time."],
   ];
-  const structured = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "CollegeAtlas", description: copy.description, url: canonical, applicationCategory: "EducationalApplication", operatingSystem: "Windows, macOS, Linux", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, downloadUrl: release, inLanguage: language, image: site + heroFile, license: repo + "/blob/main/LICENSE" });
+  const structured = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "CollegeAtlas", description: copy.description, url: canonical, applicationCategory: "EducationalApplication", softwareVersion: version, operatingSystem: "Windows, macOS, Linux", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, downloadUrl: release, inLanguage: language, image: site + heroFile, license: repo + "/blob/main/LICENSE" });
 
   return `<!doctype html>
 <html lang="${language}">
@@ -110,6 +115,8 @@ export function renderOverview(language) {
   <meta property="og:title" content="${copy.title}">
   <meta property="og:description" content="${copy.description}">
   <meta property="og:url" content="${canonical}">
+  <meta property="og:locale" content="${chinese ? "zh_CN" : "en_US"}">
+  <meta property="og:locale:alternate" content="${chinese ? "en_US" : "zh_CN"}">
   <meta property="og:image" content="${site}social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -131,7 +138,7 @@ export function renderOverview(language) {
   <a class="skip" href="#main">${copy.skip}</a>
   <header class="shell header">
     <a class="brand" href="./${page.filename === "index.html" ? "" : page.filename}"><img src="./icon.png" width="32" height="32" alt="">CollegeAtlas</a>
-    <a href="./${alternate.filename === "index.html" ? "" : alternate.filename}" lang="${alternate.language}" hreflang="${alternate.language}">${copy.language}</a>
+    <nav class="header-links" aria-label="${chinese ? "网站导航" : "Site navigation"}"><a href="#download">${chinese ? "下载" : "Download"}</a><a href="#screens">${chinese ? "界面" : "Screenshots"}</a><a href="./${alternate.filename === "index.html" ? "" : alternate.filename}" lang="${alternate.language}" hreflang="${alternate.language}">${copy.language}</a></nav>
   </header>
   <main id="main" tabindex="-1">
     <section class="shell hero" aria-labelledby="title">
@@ -166,8 +173,10 @@ export function renderOverview(language) {
           <a class="button primary" href="${release}/download/CollegeAtlas-macOS-arm64.dmg">${chinese ? "Mac · Apple 芯片" : "Mac · Apple Silicon"}</a>
           <a class="button" href="${release}/download/CollegeAtlas-macOS-x64.dmg">${chinese ? "Mac · Intel 芯片" : "Mac · Intel"}</a>
           <a class="button" href="${release}/download/CollegeAtlas-Windows-x64.exe">Windows x64</a>
-          <a class="button" href="${release}">${chinese ? "Linux 及全部下载" : "Linux and all downloads"}</a>
+          <a class="button" href="${release}/download/CollegeAtlas-Linux-x64.tar.gz">Linux x64</a>
+          <a class="button" href="${release}/download/CollegeAtlas-Linux-arm64.tar.gz">Linux ARM64</a>
         </div>
+        <p class="download-details"><a href="${release}">${chinese ? "全部下载与更新说明" : "All downloads and release notes"}</a> · <a href="${release}/download/SHA256SUMS.txt">${chinese ? "校验文件" : "SHA256 checksums"}</a></p>
       </div>
       <img src="./macos-installer.jpg" width="1600" height="1000" loading="lazy" alt="${chinese ? "CollegeAtlas 实际 macOS 安装窗口" : "Actual CollegeAtlas macOS installer window"}">
     </section>
