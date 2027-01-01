@@ -19,6 +19,7 @@ for (const { language, filename } of overviewPages) {
   await writeFile(`${out}/${filename}`, renderOverview(language));
 }
 await cp("scripts/preview/overview.css", `${out}/overview.css`);
+await cp("scripts/preview/viewer.js", `${out}/viewer.js`);
 await cp("public/showcase/macos-installer.jpg", `${out}/macos-installer.jpg`);
 await cp("public/brand/collegeatlas.png", `${out}/icon.png`);
 await cp("public/showcase/discovery", `${out}/discovery`, { recursive: true });
@@ -57,3 +58,4 @@ for (const name of ["social-preview.png", "demo-tour.webm"]) {
 console.log(
   `Public preview built at ${out}. No server, API keys, account data or analytics.`,
 );
+await cp("scripts/preview/planner.js", `${out}/planner.js`);

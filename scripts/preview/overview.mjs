@@ -14,7 +14,7 @@ const translations = {
     skip: "Skip to content",
     language: "简体中文",
     release: `Desktop v${version}`,
-    headline: "Your college applications, organized.",
+    headline: "Your applications, <em>day by day.</em>",
     intro: "Research universities, explore majors, build your college shortlist and turn application deadlines into a realistic daily plan. Free and open-source for macOS, Windows and Linux.",
     download: "Download for desktop",
     platforms: "macOS, Windows, and Linux · AI feedback is optional",
@@ -44,7 +44,7 @@ const translations = {
     skip: "跳转到主要内容",
     language: "English",
     release: `桌面版 v${version}`,
-    headline: "让大学申请井井有条。",
+    headline: "大学申请，<em>每天一步。</em>",
     intro: "查询大学、探索专业、建立选校清单，将申请截止日期转化为可执行的每日计划。免费开源，支持 macOS、Windows 和 Linux。",
     download: "下载桌面版",
     platforms: "支持 macOS、Windows 和 Linux · 可选用 AI 反馈",
@@ -110,7 +110,7 @@ export function renderOverview(language) {
   <meta name="description" content="${copy.description}">
   <meta name="theme-color" content="#f3f6f9">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${copy.title}">
   <meta property="og:description" content="${copy.description}">
@@ -133,6 +133,8 @@ export function renderOverview(language) {
   <link rel="alternate" hreflang="x-default" href="${site}">
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="stylesheet" href="./overview.css">
+  <script defer src="./planner.js"></script>
+  <script defer src="./viewer.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">${copy.skip}</a>
@@ -142,6 +144,7 @@ export function renderOverview(language) {
   </header>
   <main id="main" tabindex="-1">
     <section class="shell hero" aria-labelledby="title">
+      <div>
       <a class="eyebrow" href="${release}">${copy.release}</a>
       <h1 id="title">${copy.headline}</h1>
       <p class="intro">${copy.intro}</p>
@@ -150,11 +153,29 @@ export function renderOverview(language) {
         <a class="button" href="./demo.html">${language==="en"?"Try the interactive demo":"在线互动演示"}</a>
       </div>
       <p class="platforms">${copy.platforms}</p>
+      </div>
+      <section class="planner" aria-labelledby="plan-title">
+        <small>${chinese ? "互动示例" : "Interactive example"}</small>
+        <h2 id="plan-title">${chinese ? "今天的申请计划" : "Today’s study plan"}</h2>
+        <label for="minutes">${chinese ? "可用时间" : "Time available"} <output for="minutes"></output></label>
+        <input type="range" id="minutes" min="15" max="120" step="5" value="60">
+        <div class="timeline" aria-hidden="true"></div>
+        <ul>${(chinese ? ["核对申请截止日期","比较两所学校","起草补充文书","更新申请预算"] : ["Check application deadlines","Compare two colleges","Draft a supplemental essay","Update the application budget"]).map((task,i) => `<li><label><input type="checkbox" data-cost="${[15,20,25,30][i]}"> ${task}</label><span>${[15,20,25,30][i]} ${chinese ? "分钟" : "min"}</span></li>`).join("")}</ul>
+        <p role="status"></p>
+        <button type="button">${chinese ? "重置计划" : "Reset plan"} ↺</button>
+      </section>
+    </section>
+    <section class="shell gallery" aria-labelledby="screens">
+      <h2 id="screens">${chinese ? "实际产品界面" : "See CollegeAtlas in action"}</h2>
       <a class="walkthrough" href="./${heroFile}">
         <img src="./${heroFile}" width="1440" height="1000" alt="${copy.walkthroughAlt}">
         <span>${copy.fullSize}</span>
       </a>
       <p class="walkthrough-note">${copy.walkthroughNote}</p>
+      <div class="gallery-grid">
+        ${cards.map(([file, title, detail]) => `<figure><a href="./${file}"><img src="./${file}" width="1440" height="1000" loading="lazy" alt="${title}"></a><figcaption><h3>${title}</h3><p>${detail}</p></figcaption></figure>`).join("\n")}
+      </div>
+
     </section>
     <section class="shell workflow" aria-labelledby="workflow">
       <h2 id="workflow">${copy.workflow}</h2>
@@ -180,13 +201,7 @@ export function renderOverview(language) {
       </div>
       <img src="./macos-installer.jpg" width="1600" height="1000" loading="lazy" alt="${chinese ? "CollegeAtlas 实际 macOS 安装窗口" : "Actual CollegeAtlas macOS installer window"}">
     </section>
-    <section class="shell gallery" aria-labelledby="screens">
-      <h2 id="screens">${chinese ? "实际产品界面" : "See CollegeAtlas in action"}</h2>
-      <p>${copy.walkthroughNote}</p>
-      <div class="gallery-grid">
-        ${cards.map(([file, title, detail]) => `<figure><a href="./${file}"><img src="./${file}" width="1440" height="1000" loading="lazy" alt="${title}"></a><figcaption><h3>${title}</h3><p>${detail}</p></figcaption></figure>`).join("\n")}
-      </div>
-    </section>
+
     <section class="shell example" aria-labelledby="example">
       <div>
         <p class="eyebrow">${copy.exampleStatus}</p>
